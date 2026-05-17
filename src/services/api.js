@@ -9,6 +9,11 @@ export const fetchUsers = async () => {
   return response.data
 }
 
+export const fetchUserById = async (id) => {
+  const response = await axios.get(`${API_BASE}/users/${id}`)
+  return response.data
+}
+
 export const createUser = async ({ name, email }) => {
   const response = await axios.post(usersUrl, { name, email })
   return response.data

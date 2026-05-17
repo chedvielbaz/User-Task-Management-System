@@ -40,6 +40,10 @@
   text-decoration: none !important;
   box-shadow: none !important;
   transition: background 0.15s, border-color 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: fit-content;
 }
 
 .user-card__id-trigger:hover {

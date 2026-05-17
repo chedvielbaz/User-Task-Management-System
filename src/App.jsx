@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
-import Users from './Users';
-import NewUser from './NewUser';
-import { fetchUsers } from './utils';
+import UsersPage from './pages/UsersPage';
+import NewUserPage from './pages/NewUserPage';
+import UserDetailPage from './pages/UserDetailPage';
+import { fetchUsers } from './services/api';
 
 const App = () => {
   const [users, setUsers] = useState([]);
@@ -27,8 +28,12 @@ const App = () => {
   return (
     <Router>
       <Routes>
-        <Route path="/new-user" element={<NewUser onUserCreated={handleUserCreated} />} />
-        <Route path="/" element={<Users users={users} setUsers={setUsers} />} />
+        <Route path="/new-user" element={<NewUserPage onUserCreated={handleUserCreated} />} />
+        <Route
+          path="/users/:userId"
+          element={<UserDetailPage setUsers={setUsers} />}
+        />
+        <Route path="/" element={<UsersPage users={users} setUsers={setUsers} />} />
       </Routes>
     </Router>
   );

@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { createUser } from './utils';
-import './Users.css';
+import { createUser } from '../services/api';
+import './UsersPage.css';
 
-const NewUser = ({ onUserCreated }) => {
+const NewUserPage = ({ onUserCreated }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const navigate = useNavigate();
@@ -67,4 +67,4 @@ const NewUser = ({ onUserCreated }) => {
   );
 };
 
-export default NewUser;
+export default NewUserPage;

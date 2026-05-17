@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import User from './User';
-import { createUser } from './utils';
-import './Users.css';
+import UserCard from '../components/UserCard/UserCard';
+import { createUser } from '../services/api';
+import './UsersPage.css';
 
-const Users = ({ users, setUsers }) => {
+const UsersPage = ({ users, setUsers }) => {
   const [isAddingUser, setIsAddingUser] = useState(false);
   const [newUserName, setNewUserName] = useState('');
   const [newUserEmail, setNewUserEmail] = useState('');
@@ -52,7 +52,8 @@ const Users = ({ users, setUsers }) => {
           <p className="page-eyebrow">Directory</p>
           <h1 className="page-title">Your people</h1>
           <p className="page-subtitle">
-            Open a card to load todos and posts. Add people with Quick add or the full form.
+            Click an ID to open a full profile with todos and posts. Add people with Quick add or
+            the full form.
           </p>
         </header>
 
@@ -104,7 +105,7 @@ const Users = ({ users, setUsers }) => {
 
       <ul className="users-list">
         {users.map((user) => (
-          <User
+          <UserCard
             key={user.id}
             user={user}
             onUserDeleted={handleUserDeleted}
@@ -116,4 +117,4 @@ const Users = ({ users, setUsers }) => {
   );
 };
 
-export default Users;
+export default UsersPage;

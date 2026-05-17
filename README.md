@@ -4,11 +4,11 @@ A small **React** front-end that lists people, drills into **todos** and **posts
 
 ## Highlights
 
-- **SPA routing** — home directory and a dedicated “new user” screen (`react-router-dom`)
+- **SPA routing** — directory home, `/new-user`, and `/users/:id` profile (`react-router-dom`)
 - **Single source of truth** for the user list in app state (no duplicate fetches)
-- **Per-user panels** — lazy-load todos & posts when a card is expanded
+- **Profile page** — full-page todos & posts per user (cards stay compact in the grid)
 - **Responsive layout** — clear, readable UI (CSS grid for cards on wide screens)
-- **Accessible patterns** — semantic regions, `aria-expanded`, keyboard-friendly controls where it matters
+- **Folder layout** — `components/`, `pages/`, `services/api.js`, `hooks/` (placeholder)
 
 ## Stack
 
@@ -42,6 +42,19 @@ Data comes from **[JSONPlaceholder](https://jsonplaceholder.typicode.com)** — 
 | `npm run dev`  | Dev server + HMR    |
 | `npm run build`| Production bundle   |
 | `npm run lint` | ESLint              |
+
+## Source layout
+
+```
+src/
+├── components/UserCard/   # list card + styles
+├── pages/                 # UsersPage, NewUserPage, UserDetailPage
+├── services/api.js      # JSONPlaceholder client
+├── hooks/               # custom hooks (placeholder)
+├── App.jsx
+├── main.jsx
+└── index.css
+```
 
 ---
 
